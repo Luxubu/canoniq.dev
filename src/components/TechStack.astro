@@ -2,7 +2,7 @@
 const techItems = [
   {
     name: 'Rust',
-    description: 'Backend built entirely in Rust with Axum. Memory-safe, blazing fast, zero-cost abstractions.',
+    description: 'Backend built entirely in Rust with Axum. Memory-safe, fast, and no garbage collection overhead.',
     icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M6 12h12"/></svg>`,
   },
   {
@@ -17,7 +17,7 @@ const techItems = [
   },
   {
     name: 'Async Pipeline',
-    description: '4 background workers run continuously — scanning, scheduling, session cleanup, and outbox processing.',
+    description: '4 background workers run continuously: scanning, scheduling, session cleanup, and outbox processing.',
     icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
   },
 ];
@@ -31,8 +31,7 @@ const techItems = [
         Serious Tech for Serious Data
       </h2>
       <p class="mt-4 text-lg text-surface-400">
-        Not another Python script. Canoniq is a production-grade system built with tools that handle real workloads.
-      </p>
+        Not another Python script. Canoniq is production Rust, no glue code, no runtime surprises, no apologies.      </p>
     </div>
 
     <div class="grid gap-6 md:grid-cols-2">
