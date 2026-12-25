@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* words in the pipeline files are not class names */
+@source not "../../.nook";
 
 @theme {
   --color-brand-50: #eef2ff;
