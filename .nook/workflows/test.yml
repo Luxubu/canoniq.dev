@@ -1,0 +1,32 @@
+# Builds the site on every push, as .github/workflows/deploy.yml does on GitHub,
+# and checks that what GitHub Pages needs is in it. It publishes nothing:
+# GitHub Pages does that, when main there changes.
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: docker
+    # the Node that deploy.yml uses
+    container: node:20-slim
+    timeout-minutes: 10
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+
+      # without CNAME, Pages would stop answering at canoniq.dev
+      - name: Check the built site
+        run: |
+          test -s dist/index.html
+          grep -qx canoniq.dev dist/CNAME
+          test -s dist/robots.txt
+          ls -R dist
