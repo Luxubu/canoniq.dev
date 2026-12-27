@@ -1,0 +1,59 @@
+---
+import Shot from './Shot.astro';
+import mergeTree from '../assets/verity-light/merge-tree.png';
+
+const needs = [
+  {
+    title: 'One source of truth',
+    description: 'Enrollment, claims, pharmacy, Medicare and clinic records come together as one record per member.',
+  },
+  {
+    title: 'Accuracy you can check',
+    description: 'Each merge shows the rule or the person behind it. If one is wrong, take it back out.',
+  },
+  {
+    title: 'Quality from the first row',
+    description: 'Impossible birth dates and missing IDs are held for a person to fix before they reach a member.',
+  },
+];
+---
+
+<section id="verity-light" class="relative py-20 md:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="mx-auto mb-12 max-w-2xl text-center">
+      <p class="mb-3 text-sm font-semibold tracking-widest text-brand-400 uppercase">See it in action</p>
+      <h2 class="text-3xl font-bold text-balance text-white md:text-4xl">
+        Verity Light, for Healthcare Member Data
+      </h2>
+      <p class="mt-4 text-lg text-surface-400">
+        The merge tree shows where a member's record came from: which systems sent it, and why each piece was joined.
+      </p>
+    </div>
+
+    <Shot
+      src={mergeTree}
+      imgClass="aspect-square h-auto object-cover object-[72%_50%] sm:aspect-auto"
+      sizes="(min-width: 1152px) 1104px, (min-width: 640px) 100vw, 160vw"
+      alt="Merge tree for James Moore in Verity Light. Claims and pharmacy records were merged with his enrollment record by rules; a clinic record under the name Jim Moore was merged by a data steward."
+      caption="Claims and pharmacy matched enrollment by rule. The clinic knew him as Jim, so a data steward decided. All records shown are made up."
+    />
+
+    <div class="mt-12 grid gap-8 md:grid-cols-3">
+      {needs.map((need) => (
+        <div>
+          <h3 class="mb-2 text-lg font-semibold text-white">{need.title}</h3>
+          <p class="leading-relaxed text-surface-400">{need.description}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 text-center">
+      <a
+        href="/verity-light/"
+        class="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-8 py-3.5 text-base font-semibold text-white transition-colors hover:bg-brand-500"
+      >
+        Tour Verity Light
+      </a>
+    </div>
+  </div>
+</section>

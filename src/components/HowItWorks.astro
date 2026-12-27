@@ -3,7 +3,7 @@ const steps = [
   {
     number: '01',
     title: 'Ingest',
-    description: 'Load records from any source: CSV, API, or direct insert. Each record gets a content hash for dedup at the gate.',
+    description: 'Load records from each source as a CSV file or through the API. Every record is checked before it is kept.',
     color: 'text-blue-400',
     bg: 'bg-blue-500/10',
     border: 'border-blue-500/20',
@@ -27,7 +27,7 @@ const steps = [
   {
     number: '04',
     title: 'Score',
-    description: 'Rule-based and ML scoring evaluate each candidate pair. Weighted attributes produce a confidence score from 0 to 100.',
+    description: 'Match rules evaluate each candidate pair. Weighted fields produce a score from 0 to 100, and the rule is kept with it.',
     color: 'text-brand-400',
     bg: 'bg-brand-500/10',
     border: 'border-brand-500/20',
@@ -35,7 +35,7 @@ const steps = [
   {
     number: '05',
     title: 'Merge',
-    description: 'High-confidence matches auto-merge. Borderline cases go to the review queue for human stewards. Every merge is audited.',
+    description: 'Clear matches merge on their own. Borderline cases go to the review queue for a data steward. Merges can be undone.',
     color: 'text-violet-400',
     bg: 'bg-violet-500/10',
     border: 'border-violet-500/20',
@@ -43,7 +43,7 @@ const steps = [
   {
     number: '06',
     title: 'Golden Record',
-    description: 'Trust-ranked survivorship selects the best value per field from all source records. One clean, canonical view of each entity.',
+    description: 'Each field keeps what most sources say, or what your most trusted source says. One clean, canonical view of each entity.',
     color: 'text-amber-400',
     bg: 'bg-amber-500/10',
     border: 'border-amber-500/20',

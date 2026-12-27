@@ -1,4 +1,7 @@
 ---
+// imported here and not in a <style>, which Astro would scope to this file's own tags
+import '../styles/global.css';
+
 interface Props {
   title?: string;
   description?: string;
@@ -6,8 +9,11 @@ interface Props {
 
 const {
   title = 'Canoniq — Entity Resolution That Actually Works',
-  description = 'Master data management that actually works. Deduplicate, match, and merge entity records with rule-based scoring, ML, and trust-ranked golden records.',
+  description = 'Master data management that actually works. Match and merge records from every system into one golden record, with the reason behind each merge.',
 } = Astro.props;
+
+const url = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og-image.png', Astro.site);
 ---
 
 <!doctype html>
@@ -22,8 +28,12 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://canoniq.dev" />
-    <meta property="og:image" content="https://canoniq.dev/og-image.png" />
+    <meta property="og:url" content={url} />
+    <link rel="canonical" href={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A Verity Light merge tree joining one member's records from several systems" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -44,7 +54,3 @@ const {
     <slot />
   </body>
 </html>
-
-<style>
-  @import '../styles/global.css';
-</style>

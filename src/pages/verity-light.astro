@@ -1,0 +1,302 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Shot from '../components/Shot.astro';
+import mergeTree from '../assets/verity-light/merge-tree.png';
+import sevenSystems from '../assets/verity-light/merge-tree-seven-systems.png';
+import stewardMerge from '../assets/verity-light/merge-tree-steward.png';
+import undone from '../assets/verity-light/merge-tree-undone.png';
+import review from '../assets/verity-light/review.png';
+import goldenRecord from '../assets/verity-light/golden-record.png';
+import dataQuality from '../assets/verity-light/data-quality.png';
+import problems from '../assets/verity-light/problems.png';
+
+const demoMail = 'mailto:hello@canoniq.dev?subject=Verity%20Light%20demo';
+
+const legend = [
+  { color: 'bg-slate-400', name: 'Gray', meaning: 'the first record we received for this member' },
+  { color: 'bg-emerald-500', name: 'Green', meaning: 'joined by a match rule, with its score' },
+  { color: 'bg-brand-500', name: 'Indigo', meaning: 'joined by a data steward, with their reason' },
+  { color: 'bg-amber-500', name: 'Amber', meaning: 'taken back out, and ready to merge again if needed' },
+];
+
+const careful = [
+  {
+    title: 'Two different SSNs',
+    description: 'No rule merges them. A steward must look at the pair and give a reason.',
+  },
+  {
+    title: 'Twins',
+    description: 'Same birthday, last name and address. They are pointed out to a steward as possible twins.',
+  },
+  {
+    title: 'Nicknames and typos',
+    description: 'Bob and Robert, or Jon and John, with the same SSN go to a steward with the difference marked.',
+  },
+  {
+    title: 'Placeholder SSNs',
+    description: 'A number like 123-45-6789 is flagged and set aside, so it never joins two strangers.',
+  },
+];
+
+const controls = [
+  {
+    title: 'SSNs are never shown',
+    description: 'The database keeps only a salted hash. Screens say "On file" and nothing more.',
+  },
+  {
+    title: 'Access by role',
+    description: 'Viewers read, stewards decide, admins manage. Viewers see only the last four characters of a Medicare number.',
+  },
+  {
+    title: 'An audit you can only add to',
+    description: 'Each signed-in request is recorded with who made it, from where and when. The database refuses edits to that log.',
+  },
+  {
+    title: 'Rule changes need two people',
+    description: 'An admin proposes a change and a data steward approves it, after seeing what it would do to your records.',
+  },
+  {
+    title: 'Sign in with your own accounts',
+    description: 'Single sign-on works with OpenID Connect providers. Other systems connect with API keys.',
+  },
+  {
+    title: 'Runs where you choose',
+    description: 'One Docker image and a PostgreSQL database, on your own servers or in your cloud.',
+  },
+];
+
+const steps = [
+  {
+    title: 'See the demo',
+    description: 'We walk through a made-up health plan with seven source systems. No data needed from you.',
+  },
+  {
+    title: 'Match up your columns',
+    description: 'Each source arrives as a CSV file or through the API. Common column names are recognized for you.',
+  },
+  {
+    title: 'Review the first results',
+    description: 'Your stewards work the review queue, likeliest matches first, and check the merge trees.',
+  },
+  {
+    title: 'Tune the rules',
+    description: 'Try a rule change against your records, see which pairs it affects, then approve it.',
+  },
+];
+---
+
+<Layout
+  title="Verity Light: One Trusted Record per Member | Canoniq"
+  description="Verity Light joins enrollment, claims, pharmacy, Medicare and clinic records into one record per member, and shows the reason behind every merge."
+>
+  <Navbar />
+  <main>
+    <section class="pt-32 pb-20 md:pt-40 md:pb-28">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-3xl">
+          <p class="mb-5 font-medium text-brand-300">Verity Light, for health plans and providers</p>
+          <h1 class="text-4xl leading-tight font-extrabold tracking-tight text-balance text-white md:text-6xl md:leading-tight">
+            One trusted record for every member
+          </h1>
+          <p class="mt-6 text-lg leading-relaxed text-surface-300 md:text-xl">
+            Enrollment, claims, pharmacy, Medicare and the clinic each keep their own version of a person.
+            Verity Light joins them into one record, and shows you why each piece belongs.
+          </p>
+          <div class="mt-9 flex flex-col gap-4 sm:flex-row">
+            <a href={demoMail} class="rounded-xl bg-brand-600 px-8 py-3.5 text-center font-semibold text-white transition-colors hover:bg-brand-500">
+              Request a Demo
+            </a>
+            <a href="#merge-tree" class="rounded-xl border border-white/15 px-8 py-3.5 text-center font-semibold text-surface-200 transition-colors hover:border-white/30 hover:text-white">
+              See the merge tree
+            </a>
+          </div>
+        </div>
+        <div class="mt-16">
+          <Shot
+            src={mergeTree}
+            imgClass="aspect-square h-auto object-cover object-[72%_50%] sm:aspect-auto"
+            sizes="(min-width: 1152px) 1104px, (min-width: 640px) 100vw, 160vw"
+            priority
+            alt="Merge tree for James Moore: claims and pharmacy records merged with his enrollment record by rules, and a clinic record for Jim Moore merged by a data steward."
+            caption="A real screen from Verity Light. Every person and record on this page is made up."
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="merge-tree" class="scroll-mt-20 border-t border-white/5 bg-surface-900/40 py-20 md:py-28">
+      <div class="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <div class="lg:sticky lg:top-28 lg:self-start">
+          <h2 class="text-3xl font-bold text-balance text-white md:text-4xl">Seven systems, one member, one source of truth</h2>
+          <p class="mt-5 text-lg leading-relaxed text-surface-300">
+            Jessica Kim is in seven systems, under seven different IDs. The merge tree shows all seven records and what tied each one to her:
+            an SSN, a Medicare number, a member ID or an address.
+          </p>
+          <p class="mt-4 text-lg leading-relaxed text-surface-300">
+            When someone asks where a value came from, the answer is on the screen.
+          </p>
+          <h3 class="mt-10 mb-4 font-semibold text-white">Reading the arrows</h3>
+          <ul class="space-y-3">
+            {legend.map((item) => (
+              <li class="flex gap-3 text-surface-300">
+                <span class={`mt-2.5 h-1 w-6 shrink-0 rounded-full ${item.color}`} aria-hidden="true"></span>
+                <span><strong class="font-semibold text-white">{item.name}:</strong> {item.meaning}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Shot
+          src={sevenSystems}
+          sizes="(min-width: 1024px) 560px, 100vw"
+          alt="Merge tree for Jessica Kim: seven records from enrollment, claims, pharmacy, Medicare, a legacy Medicare system, a clinic and the member portal, each joined to one master record by a numbered rule."
+        />
+      </div>
+    </section>
+
+    <section id="accuracy" class="scroll-mt-20 py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-3xl">
+          <h2 class="text-3xl font-bold text-balance text-white md:text-4xl">Accurate, because it knows when to ask</h2>
+          <p class="mt-5 text-lg leading-relaxed text-surface-300">
+            Joining two patients by mistake can be worse than leaving a duplicate. Clear matches merge on their own.
+            When the evidence is mixed, a data steward sees both records side by side and decides.
+          </p>
+        </div>
+        <div class="mt-12">
+          <Shot
+            src={review}
+            alt="Review of two records, James Moore from enrollment and Jim Moore from the clinic. Last name, birth date and address are the same, the first name is marked as a nickname, and SSNs show only as On file."
+            caption="James or Jim? The software points out the nickname and leaves the decision to a person."
+          />
+        </div>
+        <dl class="mt-12 grid gap-x-12 gap-y-8 sm:grid-cols-2">
+          {careful.map((item) => (
+            <div>
+              <dt class="text-lg font-semibold text-white">{item.title}</dt>
+              <dd class="mt-1 leading-relaxed text-surface-400">{item.description}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="mt-20 max-w-3xl">
+          <h3 class="text-2xl font-bold text-white">The decision stays with the record</h3>
+          <p class="mt-3 text-lg leading-relaxed text-surface-300">
+            Select any record in the tree to compare it with the member's current details, and to read who merged it, when and why.
+          </p>
+        </div>
+        <div class="mt-8">
+          <Shot
+            src={stewardMerge}
+            alt="The merge tree with Jim Moore's clinic record selected. A side panel compares it with the master record and shows the steward's reason: Jim is short for James, with the same SSN and birth date."
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-white/5 bg-surface-900/40 py-20 md:py-28">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <Shot
+          src={undone}
+          sizes="(min-width: 1024px) 560px, 100vw"
+          imgClass="aspect-[4/3] h-auto object-cover object-bottom"
+          alt="The lower part of Angela Castillo's merge tree. Her portal record was unmerged and is shown with a dashed amber outline and a Merge back button."
+        />
+        <div>
+          <h2 class="text-3xl font-bold text-balance text-white md:text-4xl">Mistakes can be undone</h2>
+          <p class="mt-5 text-lg leading-relaxed text-surface-300">
+            A steward can take a record back out of a member from the tree. It asks for a reason, shows what will change, and keeps the history.
+          </p>
+          <p class="mt-4 text-lg leading-relaxed text-surface-300">
+            The record stays visible in the tree, so the next person can see it was there and why it left.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="golden-record" class="scroll-mt-20 py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-3xl">
+          <h2 class="text-3xl font-bold text-balance text-white md:text-4xl">The golden record: the details to use, and who sent them</h2>
+          <p class="mt-5 text-lg leading-relaxed text-surface-300">
+            Every address, phone, email and preferred language is kept, with the systems that sent it and the best one starred.
+            You choose how conflicts are settled: by what most sources say, or by the source you trust most.
+          </p>
+        </div>
+        <div class="mt-12">
+          <Shot
+            src={goldenRecord}
+            alt="Golden record for Jessica Kim, built from 7 records in 7 sources, with one address, two phones, two emails and a preferred language, each labeled with the systems that sent it."
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="quality" class="scroll-mt-20 border-t border-white/5 bg-surface-900/40 py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-3xl">
+          <h2 class="text-3xl font-bold text-balance text-white md:text-4xl">Quality data, checked on the way in</h2>
+          <p class="mt-5 text-lg leading-relaxed text-surface-300">
+            Every record is checked before it is kept. Small errors, such as a ZIP code that lost its leading zero, are fixed.
+            Records that can't be right, such as a birth date of February 30, wait for a person.
+          </p>
+        </div>
+        <div class="mt-12">
+          <Shot
+            src={dataQuality}
+            alt="Data quality page: 738 of 743 records have no problem, 4 rows are held, 5 are flagged and 25 values were fixed automatically, with a breakdown by source."
+            caption="See which source sends the most problems, and take it up with them."
+          />
+        </div>
+        <div class="mt-12">
+          <Shot
+            src={problems}
+            alt="List of data problems, including a missing record ID, a birth date of February 30 and incomplete email addresses. Each has a suggestion of what to do."
+            caption="Each problem says what is wrong and what to do next."
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="controls" class="scroll-mt-20 py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-6">
+        <h2 class="max-w-3xl text-3xl font-bold text-balance text-white md:text-4xl">Built for sensitive data</h2>
+        <dl class="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          {controls.map((item) => (
+            <div>
+              <dt class="text-lg font-semibold text-white">{item.title}</dt>
+              <dd class="mt-2 leading-relaxed text-surface-400">{item.description}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section id="get-started" class="scroll-mt-20 border-t border-white/5 bg-surface-900/40 py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-6">
+        <h2 class="text-3xl font-bold text-balance text-white md:text-4xl">Getting started</h2>
+        <ol class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, i) => (
+            <li class="border-t border-brand-500/40 pt-5">
+              <span class="font-mono text-sm text-brand-300">{i + 1}</span>
+              <h3 class="mt-1 text-lg font-semibold text-white">{step.title}</h3>
+              <p class="mt-2 leading-relaxed text-surface-400">{step.description}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="mt-16 flex flex-col items-start gap-6 rounded-2xl border border-brand-500/25 bg-brand-600/10 p-8 md:flex-row md:items-center md:justify-between md:p-10">
+          <div class="max-w-xl">
+            <h3 class="text-2xl font-bold text-white">See it with your team</h3>
+            <p class="mt-2 leading-relaxed text-surface-300">
+              Tell us which systems hold your member data. Please don't email real patient or member records.
+            </p>
+          </div>
+          <a href={demoMail} class="shrink-0 rounded-xl bg-white px-8 py-4 font-semibold text-surface-900 transition-colors hover:bg-surface-200">
+            Request a Demo
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
