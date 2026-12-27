@@ -32,7 +32,7 @@ const widths = [480, 800, 1200, 1600, 2208].filter((w) => w < src.width);
     target="_blank"
     rel="noopener"
     aria-label={`Open full size: ${alt}`}
-    class="block overflow-hidden rounded-xl border border-white/10 bg-surface-50 shadow-2xl shadow-black/40 transition-colors hover:border-brand-400/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-400"
+    class="block overflow-hidden rounded-xl border border-line bg-band shadow-shot transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
   >
     <Image
       src={src}
@@ -44,5 +44,5 @@ const widths = [480, 800, 1200, 1600, 2208].filter((w) => w < src.width);
       class:list={['w-full', imgClass]}
     />
   </a>
-  {caption && <figcaption class="mt-3 text-sm text-surface-400">{caption}</figcaption>}
+  {caption && <figcaption class="mt-3 text-sm text-muted">{caption}</figcaption>}
 </figure>

@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = 'Canoniq — Entity Resolution That Actually Works',
-  description = 'Master data management that actually works. Match and merge records from every system into one golden record, with the reason behind each merge.',
+  title = 'Canoniq | One Trusted Record for Every Person',
+  description = 'Canoniq finds duplicate records across your systems, joins them into one golden record per person, and shows the reason behind every merge.',
 } = Astro.props;
 
 const url = new URL(Astro.url.pathname, Astro.site);
@@ -44,13 +44,13 @@ const image = new URL('/og-image.png', Astro.site);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
     <title>{title}</title>
   </head>
-  <body class="bg-surface-950 text-surface-100">
+  <body class="bg-page text-body">
     <slot />
   </body>
 </html>

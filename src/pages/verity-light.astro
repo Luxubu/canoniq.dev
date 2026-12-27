@@ -17,7 +17,7 @@ const demoMail = 'mailto:hello@canoniq.dev?subject=Verity%20Light%20demo';
 const legend = [
   { color: 'bg-slate-400', name: 'Gray', meaning: 'the first record we received for this member' },
   { color: 'bg-emerald-500', name: 'Green', meaning: 'joined by a match rule, with its score' },
-  { color: 'bg-brand-500', name: 'Indigo', meaning: 'joined by a data steward, with their reason' },
+  { color: 'bg-[#6366f1]', name: 'Indigo', meaning: 'joined by a data steward, with their reason' },
   { color: 'bg-amber-500', name: 'Amber', meaning: 'taken back out, and ready to merge again if needed' },
 ];
 
@@ -96,19 +96,19 @@ const steps = [
     <section class="pt-32 pb-20 md:pt-40 md:pb-28">
       <div class="mx-auto max-w-6xl px-6">
         <div class="max-w-3xl">
-          <p class="mb-5 font-medium text-brand-300">Verity Light, for health plans and providers</p>
-          <h1 class="text-4xl leading-tight font-extrabold tracking-tight text-balance text-white md:text-6xl md:leading-tight">
+          <p class="mb-5 font-medium text-accent">Verity Light, for health plans and providers</p>
+          <h1 class="text-4xl leading-tight font-semibold tracking-tight text-balance text-heading md:text-5xl md:leading-tight">
             One trusted record for every member
           </h1>
-          <p class="mt-6 text-lg leading-relaxed text-surface-300 md:text-xl">
+          <p class="mt-6 text-lg leading-relaxed text-body md:text-xl">
             Enrollment, claims, pharmacy, Medicare and the clinic each keep their own version of a person.
             Verity Light joins them into one record, and shows you why each piece belongs.
           </p>
           <div class="mt-9 flex flex-col gap-4 sm:flex-row">
-            <a href={demoMail} class="rounded-xl bg-brand-600 px-8 py-3.5 text-center font-semibold text-white transition-colors hover:bg-brand-500">
+            <a href={demoMail} class="rounded-xl bg-accent px-8 py-3.5 text-center font-semibold text-on-accent transition-colors hover:bg-accent-strong">
               Request a Demo
             </a>
-            <a href="#merge-tree" class="rounded-xl border border-white/15 px-8 py-3.5 text-center font-semibold text-surface-200 transition-colors hover:border-white/30 hover:text-white">
+            <a href="#merge-tree" class="rounded-xl border border-line-strong px-8 py-3.5 text-center font-semibold text-body transition-colors hover:border-line-strong hover:text-heading">
               See the merge tree
             </a>
           </div>
@@ -126,23 +126,23 @@ const steps = [
       </div>
     </section>
 
-    <section id="merge-tree" class="scroll-mt-20 border-t border-white/5 bg-surface-900/40 py-20 md:py-28">
+    <section id="merge-tree" class="scroll-mt-20 border-t border-line bg-band py-20 md:py-24">
       <div class="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div class="lg:sticky lg:top-28 lg:self-start">
-          <h2 class="text-3xl font-bold text-balance text-white md:text-4xl">Seven systems, one member, one source of truth</h2>
-          <p class="mt-5 text-lg leading-relaxed text-surface-300">
+          <h2 class="text-3xl font-semibold tracking-tight text-balance text-heading md:text-4xl">Seven systems, one member, one source of truth</h2>
+          <p class="mt-5 text-lg leading-relaxed text-body">
             Jessica Kim is in seven systems, under seven different IDs. The merge tree shows all seven records and what tied each one to her:
             an SSN, a Medicare number, a member ID or an address.
           </p>
-          <p class="mt-4 text-lg leading-relaxed text-surface-300">
+          <p class="mt-4 text-lg leading-relaxed text-body">
             When someone asks where a value came from, the answer is on the screen.
           </p>
-          <h3 class="mt-10 mb-4 font-semibold text-white">Reading the arrows</h3>
+          <h3 class="mt-10 mb-4 font-semibold text-heading">Reading the arrows</h3>
           <ul class="space-y-3">
             {legend.map((item) => (
-              <li class="flex gap-3 text-surface-300">
+              <li class="flex gap-3 text-body">
                 <span class={`mt-2.5 h-1 w-6 shrink-0 rounded-full ${item.color}`} aria-hidden="true"></span>
-                <span><strong class="font-semibold text-white">{item.name}:</strong> {item.meaning}</span>
+                <span><strong class="font-semibold text-heading">{item.name}:</strong> {item.meaning}</span>
               </li>
             ))}
           </ul>
@@ -155,11 +155,11 @@ const steps = [
       </div>
     </section>
 
-    <section id="accuracy" class="scroll-mt-20 py-20 md:py-28">
+    <section id="accuracy" class="scroll-mt-20 py-20 md:py-24">
       <div class="mx-auto max-w-6xl px-6">
         <div class="max-w-3xl">
-          <h2 class="text-3xl font-bold text-balance text-white md:text-4xl">Accurate, because it knows when to ask</h2>
-          <p class="mt-5 text-lg leading-relaxed text-surface-300">
+          <h2 class="text-3xl font-semibold tracking-tight text-balance text-heading md:text-4xl">Accurate, because it knows when to ask</h2>
+          <p class="mt-5 text-lg leading-relaxed text-body">
             Joining two patients by mistake can be worse than leaving a duplicate. Clear matches merge on their own.
             When the evidence is mixed, a data steward sees both records side by side and decides.
           </p>
@@ -174,14 +174,14 @@ const steps = [
         <dl class="mt-12 grid gap-x-12 gap-y-8 sm:grid-cols-2">
           {careful.map((item) => (
             <div>
-              <dt class="text-lg font-semibold text-white">{item.title}</dt>
-              <dd class="mt-1 leading-relaxed text-surface-400">{item.description}</dd>
+              <dt class="text-lg font-semibold text-heading">{item.title}</dt>
+              <dd class="mt-1 leading-relaxed text-muted">{item.description}</dd>
             </div>
           ))}
         </dl>
         <div class="mt-20 max-w-3xl">
-          <h3 class="text-2xl font-bold text-white">The decision stays with the record</h3>
-          <p class="mt-3 text-lg leading-relaxed text-surface-300">
+          <h3 class="text-2xl font-semibold tracking-tight text-heading">The decision stays with the record</h3>
+          <p class="mt-3 text-lg leading-relaxed text-body">
             Select any record in the tree to compare it with the member's current details, and to read who merged it, when and why.
           </p>
         </div>
@@ -194,7 +194,7 @@ const steps = [
       </div>
     </section>
 
-    <section class="border-t border-white/5 bg-surface-900/40 py-20 md:py-28">
+    <section class="border-t border-line bg-band py-20 md:py-24">
       <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <Shot
           src={undone}
@@ -203,22 +203,22 @@ const steps = [
           alt="The lower part of Angela Castillo's merge tree. Her portal record was unmerged and is shown with a dashed amber outline and a Merge back button."
         />
         <div>
-          <h2 class="text-3xl font-bold text-balance text-white md:text-4xl">Mistakes can be undone</h2>
-          <p class="mt-5 text-lg leading-relaxed text-surface-300">
+          <h2 class="text-3xl font-semibold tracking-tight text-balance text-heading md:text-4xl">Mistakes can be undone</h2>
+          <p class="mt-5 text-lg leading-relaxed text-body">
             A steward can take a record back out of a member from the tree. It asks for a reason, shows what will change, and keeps the history.
           </p>
-          <p class="mt-4 text-lg leading-relaxed text-surface-300">
+          <p class="mt-4 text-lg leading-relaxed text-body">
             The record stays visible in the tree, so the next person can see it was there and why it left.
           </p>
         </div>
       </div>
     </section>
 
-    <section id="golden-record" class="scroll-mt-20 py-20 md:py-28">
+    <section id="golden-record" class="scroll-mt-20 py-20 md:py-24">
       <div class="mx-auto max-w-6xl px-6">
         <div class="max-w-3xl">
-          <h2 class="text-3xl font-bold text-balance text-white md:text-4xl">The golden record: the details to use, and who sent them</h2>
-          <p class="mt-5 text-lg leading-relaxed text-surface-300">
+          <h2 class="text-3xl font-semibold tracking-tight text-balance text-heading md:text-4xl">The golden record: the details to use, and who sent them</h2>
+          <p class="mt-5 text-lg leading-relaxed text-body">
             Every address, phone, email and preferred language is kept, with the systems that sent it and the best one starred.
             You choose how conflicts are settled: by what most sources say, or by the source you trust most.
           </p>
@@ -232,11 +232,11 @@ const steps = [
       </div>
     </section>
 
-    <section id="quality" class="scroll-mt-20 border-t border-white/5 bg-surface-900/40 py-20 md:py-28">
+    <section id="quality" class="scroll-mt-20 border-t border-line bg-band py-20 md:py-24">
       <div class="mx-auto max-w-6xl px-6">
         <div class="max-w-3xl">
-          <h2 class="text-3xl font-bold text-balance text-white md:text-4xl">Quality data, checked on the way in</h2>
-          <p class="mt-5 text-lg leading-relaxed text-surface-300">
+          <h2 class="text-3xl font-semibold tracking-tight text-balance text-heading md:text-4xl">Quality data, checked on the way in</h2>
+          <p class="mt-5 text-lg leading-relaxed text-body">
             Every record is checked before it is kept. Small errors, such as a ZIP code that lost its leading zero, are fixed.
             Records that can't be right, such as a birth date of February 30, wait for a person.
           </p>
@@ -258,40 +258,40 @@ const steps = [
       </div>
     </section>
 
-    <section id="controls" class="scroll-mt-20 py-20 md:py-28">
+    <section id="controls" class="scroll-mt-20 py-20 md:py-24">
       <div class="mx-auto max-w-6xl px-6">
-        <h2 class="max-w-3xl text-3xl font-bold text-balance text-white md:text-4xl">Built for sensitive data</h2>
+        <h2 class="max-w-3xl text-3xl font-semibold tracking-tight text-balance text-heading md:text-4xl">Built for sensitive data</h2>
         <dl class="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
           {controls.map((item) => (
             <div>
-              <dt class="text-lg font-semibold text-white">{item.title}</dt>
-              <dd class="mt-2 leading-relaxed text-surface-400">{item.description}</dd>
+              <dt class="text-lg font-semibold text-heading">{item.title}</dt>
+              <dd class="mt-2 leading-relaxed text-muted">{item.description}</dd>
             </div>
           ))}
         </dl>
       </div>
     </section>
 
-    <section id="get-started" class="scroll-mt-20 border-t border-white/5 bg-surface-900/40 py-20 md:py-28">
+    <section id="get-started" class="scroll-mt-20 border-t border-line bg-band py-20 md:py-24">
       <div class="mx-auto max-w-6xl px-6">
-        <h2 class="text-3xl font-bold text-balance text-white md:text-4xl">Getting started</h2>
+        <h2 class="text-3xl font-semibold tracking-tight text-balance text-heading md:text-4xl">Getting started</h2>
         <ol class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
-            <li class="border-t border-brand-500/40 pt-5">
-              <span class="font-mono text-sm text-brand-300">{i + 1}</span>
-              <h3 class="mt-1 text-lg font-semibold text-white">{step.title}</h3>
-              <p class="mt-2 leading-relaxed text-surface-400">{step.description}</p>
+            <li class="border-t border-line-strong pt-5">
+              <span class="font-mono text-sm text-accent">{i + 1}</span>
+              <h3 class="mt-1 text-lg font-semibold text-heading">{step.title}</h3>
+              <p class="mt-2 leading-relaxed text-muted">{step.description}</p>
             </li>
           ))}
         </ol>
-        <div class="mt-16 flex flex-col items-start gap-6 rounded-2xl border border-brand-500/25 bg-brand-600/10 p-8 md:flex-row md:items-center md:justify-between md:p-10">
+        <div class="mt-16 flex flex-col items-start gap-6 panel rounded-2xl p-8 md:flex-row md:items-center md:justify-between md:p-10">
           <div class="max-w-xl">
-            <h3 class="text-2xl font-bold text-white">See it with your team</h3>
-            <p class="mt-2 leading-relaxed text-surface-300">
+            <h3 class="text-2xl font-semibold tracking-tight text-heading">See it with your team</h3>
+            <p class="mt-2 leading-relaxed text-body">
               Tell us which systems hold your member data. Please don't email real patient or member records.
             </p>
           </div>
-          <a href={demoMail} class="shrink-0 rounded-xl bg-white px-8 py-4 font-semibold text-surface-900 transition-colors hover:bg-surface-200">
+          <a href={demoMail} class="shrink-0 rounded-xl bg-accent px-8 py-4 font-semibold text-on-accent transition-colors hover:bg-accent-strong">
             Request a Demo
           </a>
         </div>

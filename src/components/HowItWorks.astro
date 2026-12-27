@@ -1,83 +1,76 @@
 ---
+// The numbers are what Verity Light reports for its demo data (data/demo in its repo).
 const steps = [
   {
-    number: '01',
-    title: 'Ingest',
-    description: 'Load records from each source as a CSV file or through the API. Every record is checked before it is kept.',
-    color: 'text-blue-400',
-    bg: 'bg-blue-500/10',
-    border: 'border-blue-500/20',
+    title: 'Load',
+    description: 'Send records from each system as a CSV file or through the API. Common column names are matched for you.',
+    count: '747',
+    result: 'rows from 7 systems',
   },
   {
-    number: '02',
-    title: 'Normalize',
-    description: 'Names, addresses, phones, and emails are cleaned and standardized. Consistent data means better matches downstream.',
-    color: 'text-cyan-400',
-    bg: 'bg-cyan-500/10',
-    border: 'border-cyan-500/20',
+    title: 'Clean',
+    description: 'Names, phones and emails are tidied into one format. Street addresses follow US Postal Service style, and ZIP codes get back a lost zero.',
+    count: '25',
+    result: 'values fixed automatically',
   },
   {
-    number: '03',
-    title: 'Block',
-    description: 'Block keys group potential matches into small candidate sets. No more comparing every record against every other record.',
-    color: 'text-teal-400',
-    bg: 'bg-teal-500/10',
-    border: 'border-teal-500/20',
+    title: 'Check',
+    description: "A record that can't be right, like a birth date of February 30, waits for a person. Smaller problems are flagged.",
+    count: '4',
+    result: 'rows held for a person to fix',
   },
   {
-    number: '04',
-    title: 'Score',
-    description: 'Match rules evaluate each candidate pair. Weighted fields produce a score from 0 to 100, and the rule is kept with it.',
-    color: 'text-brand-400',
-    bg: 'bg-brand-500/10',
-    border: 'border-brand-500/20',
+    title: 'Match',
+    description: 'Rules compare names, birth dates, SSNs, Medicare numbers, member IDs and addresses. Clear matches merge on their own.',
+    count: '484',
+    result: 'records joined by a rule',
   },
   {
-    number: '05',
-    title: 'Merge',
-    description: 'Clear matches merge on their own. Borderline cases go to the review queue for a data steward. Merges can be undone.',
-    color: 'text-violet-400',
-    bg: 'bg-violet-500/10',
-    border: 'border-violet-500/20',
+    title: 'Review',
+    description: 'Unclear pairs go to a data steward, who sees both records side by side, decides, and gives a reason.',
+    count: '23',
+    result: 'pairs sent to a steward',
   },
   {
-    number: '06',
-    title: 'Golden Record',
-    description: 'Each field keeps what most sources say, or what your most trusted source says. One clean, canonical view of each entity.',
-    color: 'text-amber-400',
-    bg: 'bg-amber-500/10',
-    border: 'border-amber-500/20',
+    title: 'Golden record',
+    description: 'Each member gets one record. Its merge tree shows where everything came from, and a merge can be undone.',
+    count: '257',
+    result: 'members, from 743 records',
   },
 ];
 ---
 
-<section id="how-it-works" class="relative py-20 md:py-28">
+<section id="how-it-works" class="scroll-mt-16 bg-band py-20 md:py-24">
   <div class="mx-auto max-w-6xl px-6">
-    <div class="mx-auto mb-16 max-w-2xl text-center">
-      <p class="mb-3 text-sm font-semibold tracking-widest text-brand-400 uppercase">How It Works</p>
-      <h2 class="text-3xl font-bold text-white md:text-4xl">
-        Six Stages. One Pipeline.
+    <div class="mb-12 max-w-2xl">
+      <p class="mb-3 text-sm font-semibold text-accent">How it works</p>
+      <h2 class="text-3xl font-semibold tracking-tight text-balance text-heading md:text-4xl">
+        From seven systems to one record per member
       </h2>
-      <p class="mt-4 text-lg text-surface-400">
-        Every record flows through a deterministic pipeline that turns messy input into clean, resolved entities.
+      <p class="mt-4 text-lg text-balance text-muted">
+        These are the steps Verity Light takes, with the results from its demo health plan.
       </p>
     </div>
 
-    <div class="relative grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {steps.map((step) => (
-        <div class={`group relative rounded-2xl border ${step.border} ${step.bg} p-8 transition-all hover:scale-[1.02]`}>
-          <span class={`mb-4 block font-mono text-3xl font-bold ${step.color} opacity-30`}>{step.number}</span>
-          <h3 class={`mb-3 text-xl font-bold ${step.color}`}>{step.title}</h3>
-          <p class="leading-relaxed text-surface-400">{step.description}</p>
-        </div>
+    <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {steps.map((step, i) => (
+        <li class="flex flex-col rounded-2xl border border-line bg-page p-8">
+          <h3 class="flex items-baseline gap-3 text-xl font-semibold tracking-tight text-heading">
+            <span class="font-mono text-base font-medium text-accent">{i + 1}</span>
+            {step.title}
+          </h3>
+          <p class="mt-3 mb-6 leading-relaxed text-muted">{step.description}</p>
+          <p class="mt-auto flex items-baseline gap-3 border-t border-line pt-5">
+            <span class="text-3xl font-semibold tracking-tight text-accent tabular-nums">{step.count}</span>
+            <span class="text-sm text-body">{step.result}</span>
+          </p>
+        </li>
       ))}
-    </div>
+    </ol>
 
-    <!-- Pipeline arrow -->
-    <div class="mt-12 flex items-center justify-center gap-3">
-      <div class="h-px flex-1 bg-gradient-to-r from-transparent via-brand-500/30 to-transparent"></div>
-      <span class="font-mono text-sm text-surface-500">Ingest &rarr; Normalize &rarr; Block &rarr; Score &rarr; Merge &rarr; Golden Record</span>
-      <div class="h-px flex-1 bg-gradient-to-r from-transparent via-brand-500/30 to-transparent"></div>
-    </div>
+    <p class="mt-8 text-sm text-muted">
+      All demo records are made up, and 21 pairs are still waiting for a steward.
+      <a href="/verity-light/" class="font-medium text-accent underline underline-offset-4 hover:text-heading">See the screens</a>
+    </p>
   </div>
 </section>

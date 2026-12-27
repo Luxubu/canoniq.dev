@@ -2,33 +2,60 @@
 /* words in the pipeline files are not class names */
 @source not "../../.nook";
 
+/* Colours are named for their job, and point at the values below, so that a
+   panel can change them for everything inside it. */
+@theme inline {
+  --color-page: var(--page);
+  --color-band: var(--band);
+  --color-tint: var(--tint);
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+}
+
 @theme {
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-200: #c7d2fe;
-  --color-brand-300: #a5b4fc;
-  --color-brand-400: #818cf8;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-brand-800: #3730a3;
-  --color-brand-900: #312e81;
-  --color-brand-950: #1e1b4b;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
 
-  --color-surface-50: #f8fafc;
-  --color-surface-100: #f1f5f9;
-  --color-surface-200: #e2e8f0;
-  --color-surface-300: #cbd5e1;
-  --color-surface-400: #94a3b8;
-  --color-surface-500: #64748b;
-  --color-surface-600: #475569;
-  --color-surface-700: #334155;
-  --color-surface-800: #1e293b;
-  --color-surface-900: #0f172a;
-  --color-surface-950: #020617;
+  --shadow-shot: 0 1px 2px rgb(20 38 61 / 0.06), 0 12px 32px -12px rgb(20 38 61 / 0.18);
 
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+:root {
+  --page: #ffffff;
+  --band: #f3f6fa;
+  --tint: #e9f0f8;
+  --heading: #14263d;
+  --body: #34455a;
+  --muted: #4a5a6e;
+  --subtle: #5d6c80;
+  --line: #dbe3ec;
+  --line-strong: #aebccc;
+  --accent: #1d5590;
+  --accent-strong: #164270;
+  --on-accent: #ffffff;
+}
+
+/* a navy block, with light text and a white button */
+.panel {
+  --heading: #ffffff;
+  --body: #d5dfeb;
+  --muted: #c5d2e1;
+  --line: #4a5f7a;
+  --line-strong: #7d90a8;
+  --accent: #ffffff;
+  --accent-strong: #e3ebf4;
+  --on-accent: #14263d;
+  background: #14263d;
 }
 
 html {

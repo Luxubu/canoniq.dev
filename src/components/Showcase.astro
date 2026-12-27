@@ -18,14 +18,14 @@ const needs = [
 ];
 ---
 
-<section id="verity-light" class="relative py-20 md:py-28">
+<section id="verity-light" class="relative py-20 md:py-24">
   <div class="mx-auto max-w-6xl px-6">
-    <div class="mx-auto mb-12 max-w-2xl text-center">
-      <p class="mb-3 text-sm font-semibold tracking-widest text-brand-400 uppercase">See it in action</p>
-      <h2 class="text-3xl font-bold text-balance text-white md:text-4xl">
-        Verity Light, for Healthcare Member Data
+    <div class="mb-12 max-w-2xl">
+      <p class="mb-3 text-sm font-semibold text-accent">Product demo</p>
+      <h2 class="text-3xl font-semibold tracking-tight text-balance text-heading md:text-4xl">
+        Verity Light, for healthcare member data
       </h2>
-      <p class="mt-4 text-lg text-surface-400">
+      <p class="mt-4 text-lg text-muted">
         The merge tree shows where a member's record came from: which systems sent it, and why each piece was joined.
       </p>
     </div>
@@ -41,16 +41,16 @@ const needs = [
     <div class="mt-12 grid gap-8 md:grid-cols-3">
       {needs.map((need) => (
         <div>
-          <h3 class="mb-2 text-lg font-semibold text-white">{need.title}</h3>
-          <p class="leading-relaxed text-surface-400">{need.description}</p>
+          <h3 class="mb-2 text-lg font-semibold text-heading">{need.title}</h3>
+          <p class="leading-relaxed text-muted">{need.description}</p>
         </div>
       ))}
     </div>
 
-    <div class="mt-12 text-center">
+    <div class="mt-12">
       <a
         href="/verity-light/"
-        class="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-8 py-3.5 text-base font-semibold text-white transition-colors hover:bg-brand-500"
+        class="inline-flex items-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-base font-semibold text-on-accent transition-colors hover:bg-accent-strong"
       >
         Tour Verity Light
       </a>

@@ -1,49 +1,59 @@
 ---
 const techItems = [
   {
-    name: 'Rust',
-    description: 'The service is written entirely in Rust. Memory-safe, fast, and no garbage collection overhead.',
-    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M6 12h12"/></svg>`,
+    name: 'One Rust program',
+    description: 'The service is a single program, written in Rust. It serves the web app too, so there is no separate web server to run.',
+    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>`,
   },
   {
-    name: 'PostgreSQL',
-    description: 'One battle-tested database holds everything, so there is one thing to back up and one thing to secure.',
+    name: 'One PostgreSQL database',
+    description: 'Member records, merge history, users and the audit log live together in a database you control.',
     icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>`,
   },
   {
-    name: 'React + TypeScript',
-    description: 'Modern frontend with Radix UI, TanStack Query, and Tailwind. Type-safe from top to bottom.',
+    name: 'One Docker image',
+    description: 'Run it on your own servers or in your cloud. It needs PostgreSQL and nothing else, and it does not run as root.',
     icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`,
   },
   {
-    name: 'One Docker Image',
-    description: 'Run it on your own servers or in your cloud. It needs PostgreSQL and nothing else.',
+    name: 'Web app',
+    description: 'Stewards work in the browser, with nothing to install. Built with React and TypeScript.',
+    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg>`,
+  },
+  {
+    name: 'Connects to your systems',
+    description: 'Your own systems can send records and read golden records through the API, and follow each change as it happens.',
     icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+  },
+  {
+    name: 'Encrypted backups',
+    description: 'Backup scripts are included. One makes an encrypted copy, and another tests that it can be restored.',
+    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
   },
 ];
 ---
 
-<section id="tech" class="relative py-20 md:py-28">
+<section id="tech" class="relative scroll-mt-16 py-20 md:py-24">
   <div class="mx-auto max-w-6xl px-6">
-    <div class="mx-auto mb-16 max-w-2xl text-center">
-      <p class="mb-3 text-sm font-semibold tracking-widest text-brand-400 uppercase">Built Different</p>
-      <h2 class="text-3xl font-bold text-white md:text-4xl">
-        Serious Tech for Serious Data
+    <div class="mb-12 max-w-2xl">
+      <p class="mb-3 text-sm font-semibold text-accent">Technology</p>
+      <h2 class="text-3xl font-semibold tracking-tight text-balance text-heading md:text-4xl">
+        Simple to run, easy to check
       </h2>
-      <p class="mt-4 text-lg text-surface-400">
-        Not another Python script. Canoniq is production Rust, no glue code, no runtime surprises, no apologies.
+      <p class="mt-4 text-lg text-muted">
+        Verity Light is one program and one database. Your IT team can run it where your member data already lives.
       </p>
     </div>
 
     <div class="grid gap-6 md:grid-cols-2">
       {techItems.map((item) => (
-        <div class="flex gap-6 rounded-2xl border border-white/5 bg-surface-900/30 p-8 transition-all hover:border-white/10">
-          <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400">
+        <div class="flex gap-6 rounded-2xl border border-line bg-page p-8 transition-all hover:border-line-strong">
+          <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-tint text-accent">
             <Fragment set:html={item.icon} />
           </div>
           <div>
-            <h3 class="mb-2 text-lg font-semibold text-white">{item.name}</h3>
-            <p class="leading-relaxed text-surface-400">{item.description}</p>
+            <h3 class="mb-2 text-lg font-semibold text-heading">{item.name}</h3>
+            <p class="leading-relaxed text-muted">{item.description}</p>
           </div>
         </div>
       ))}
@@ -53,18 +63,18 @@ const techItems = [
     <div class="mt-16 grid grid-cols-2 gap-6 md:grid-cols-4">
       {[
         { value: '28 s', label: 'To load 1 million records*' },
+        { value: '2 GB', label: 'Most memory used in that load*' },
         { value: '8', label: 'Match rules ready to use' },
         { value: '2,823', label: 'Nickname pairs built in' },
-        { value: '7', label: 'Source systems in the demo' },
       ].map((stat) => (
-        <div class="text-center">
-          <div class="text-3xl font-bold text-white md:text-4xl">{stat.value}</div>
-          <div class="mt-1 text-sm text-surface-400">{stat.label}</div>
+        <div>
+          <div class="text-3xl font-semibold tracking-tight text-heading md:text-4xl">{stat.value}</div>
+          <div class="mt-1 text-sm text-muted">{stat.label}</div>
         </div>
       ))}
     </div>
-    <p class="mt-8 text-center text-sm text-surface-500">
-      *Verity Light, one run with made-up records on a 12-core Mac with PostgreSQL 16, December 2026.
+    <p class="mt-8 text-sm text-subtle">
+      *One run with made-up records on a 12-core Mac with PostgreSQL 16, December 2026.
     </p>
   </div>
 </section>
