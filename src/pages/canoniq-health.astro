@@ -3,16 +3,16 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Shot from '../components/Shot.astro';
-import mergeTree from '../assets/verity-light/merge-tree.png';
-import sevenSystems from '../assets/verity-light/merge-tree-seven-systems.png';
-import stewardMerge from '../assets/verity-light/merge-tree-steward.png';
-import undone from '../assets/verity-light/merge-tree-undone.png';
-import review from '../assets/verity-light/review.png';
-import goldenRecord from '../assets/verity-light/golden-record.png';
-import dataQuality from '../assets/verity-light/data-quality.png';
-import problems from '../assets/verity-light/problems.png';
+import mergeTree from '../assets/canoniq-health/merge-tree.png';
+import sevenSystems from '../assets/canoniq-health/merge-tree-seven-systems.png';
+import stewardMerge from '../assets/canoniq-health/merge-tree-steward.png';
+import undone from '../assets/canoniq-health/merge-tree-undone.png';
+import review from '../assets/canoniq-health/review.png';
+import goldenRecord from '../assets/canoniq-health/golden-record.png';
+import dataQuality from '../assets/canoniq-health/data-quality.png';
+import problems from '../assets/canoniq-health/problems.png';
 
-const demoMail = 'mailto:hello@canoniq.dev?subject=Verity%20Light%20demo';
+const demoMail = 'mailto:hello@canoniq.dev?subject=Canoniq%20Health%20demo';
 
 const legend = [
   { color: 'bg-slate-400', name: 'Gray', meaning: 'the first record we received for this member' },
@@ -88,21 +88,21 @@ const steps = [
 ---
 
 <Layout
-  title="Verity Light: One Trusted Record per Member | Canoniq"
-  description="Verity Light joins enrollment, claims, pharmacy, Medicare and clinic records into one record per member, and shows the reason behind every merge."
+  title="Canoniq Health | One Trusted Record per Member"
+  description="Canoniq Health joins enrollment, claims, pharmacy, Medicare and clinic records into one record per member, and shows the reason behind every merge."
 >
   <Navbar />
   <main>
     <section class="pt-32 pb-20 md:pt-40 md:pb-28">
       <div class="mx-auto max-w-6xl px-6">
         <div class="max-w-3xl">
-          <p class="mb-5 font-medium text-accent">Verity Light, for health plans and providers</p>
+          <p class="mb-5 font-medium text-accent">Canoniq Health, for plans and providers</p>
           <h1 class="text-4xl leading-tight font-semibold tracking-tight text-balance text-heading md:text-5xl md:leading-tight">
             One trusted record for every member
           </h1>
           <p class="mt-6 text-lg leading-relaxed text-body md:text-xl">
             Enrollment, claims, pharmacy, Medicare and the clinic each keep their own version of a person.
-            Verity Light joins them into one record, and shows you why each piece belongs.
+            Canoniq Health joins them into one record, and shows you why each piece belongs.
           </p>
           <div class="mt-9 flex flex-col gap-4 sm:flex-row">
             <a href={demoMail} class="rounded-xl bg-accent px-8 py-3.5 text-center font-semibold text-on-accent transition-colors hover:bg-accent-strong">
@@ -119,8 +119,8 @@ const steps = [
             imgClass="aspect-square h-auto object-cover object-[72%_50%] sm:aspect-auto"
             sizes="(min-width: 1152px) 1104px, (min-width: 640px) 100vw, 160vw"
             priority
-            alt="Merge tree for James Moore: claims and pharmacy records merged with his enrollment record by rules, and a clinic record for Jim Moore merged by a data steward."
-            caption="A real screen from Verity Light. Every person and record on this page is made up."
+            alt="Merge tree for Megan Haddad: a pharmacy record merged with her enrollment record by a rule, and a claims record for Megen Haddad merged by a data steward."
+            caption="A real screen from Canoniq Health. Every person and record on this page is made up."
           />
         </div>
       </div>
@@ -188,7 +188,7 @@ const steps = [
         <div class="mt-8">
           <Shot
             src={stewardMerge}
-            alt="The merge tree with Jim Moore's clinic record selected. A side panel compares it with the master record and shows the steward's reason: Jim is short for James, with the same SSN and birth date."
+            alt="The merge tree with Megen Haddad's claims record selected. A side panel compares it with the master record and shows the steward's reason: a new card and member ID, and Megen is a typo for Megan."
           />
         </div>
       </div>

@@ -1,6 +1,6 @@
 ---
 import Shot from './Shot.astro';
-import mergeTree from '../assets/verity-light/merge-tree.png';
+import mergeTree from '../assets/canoniq-health/merge-tree.png';
 
 const needs = [
   {
@@ -18,12 +18,12 @@ const needs = [
 ];
 ---
 
-<section id="verity-light" class="relative py-20 md:py-24">
+<section id="canoniq-health" class="relative py-20 md:py-24">
   <div class="mx-auto max-w-6xl px-6">
     <div class="mb-12 max-w-2xl">
       <p class="mb-3 text-sm font-semibold text-accent">Product demo</p>
       <h2 class="text-3xl font-semibold tracking-tight text-balance text-heading md:text-4xl">
-        Verity Light, for healthcare member data
+        Canoniq Health, for plans and providers
       </h2>
       <p class="mt-4 text-lg text-muted">
         The merge tree shows where a member's record came from: which systems sent it, and why each piece was joined.
@@ -34,8 +34,8 @@ const needs = [
       src={mergeTree}
       imgClass="aspect-square h-auto object-cover object-[72%_50%] sm:aspect-auto"
       sizes="(min-width: 1152px) 1104px, (min-width: 640px) 100vw, 160vw"
-      alt="Merge tree for James Moore in Verity Light. Claims and pharmacy records were merged with his enrollment record by rules; a clinic record under the name Jim Moore was merged by a data steward."
-      caption="Claims and pharmacy matched enrollment by rule. The clinic knew him as Jim, so a data steward decided. All records shown are made up."
+      alt="Merge tree for Megan Haddad in Canoniq Health. A pharmacy record was merged with her enrollment record by a rule; a claims record under the name Megen Haddad was merged by a data steward."
+      caption="Pharmacy matched enrollment by rule. Claims spelled her name Megen, so a data steward decided. All records shown are made up."
     />
 
     <div class="mt-12 grid gap-8 md:grid-cols-3">
@@ -49,10 +49,10 @@ const needs = [
 
     <div class="mt-12">
       <a
-        href="/verity-light/"
+        href="/canoniq-health/"
         class="inline-flex items-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-base font-semibold text-on-accent transition-colors hover:bg-accent-strong"
       >
-        Tour Verity Light
+        Tour Canoniq Health
       </a>
     </div>
   </div>
